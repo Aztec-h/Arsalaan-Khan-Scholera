@@ -64,6 +64,30 @@ FROM enrollments e JOIN students s USING (student_id)
 WHERE e.status = 'active' AND s.email LIKE '%@students.northfield.edu'
 GROUP BY ALL ORDER BY e.section;
 
+-- check: I08 | ISSUE | Coded columns hold a value outside the allowed set (typo, wrong case, stray space, empty)
+-- Filters and joins compare these exactly, so 'Quiz' or 'B ' would silently drop rows.
+SELECT 'enrollments.status' AS col, status AS bad_value, count(*) AS n FROM enrollments
+WHERE status IS NULL OR status NOT IN ('active', 'dropped') GROUP BY ALL
+UNION ALL SELECT 'enrollments.section', section, count(*) FROM enrollments
+WHERE section IS NULL OR section NOT IN ('A', 'B', 'C') GROUP BY ALL
+UNION ALL SELECT 'enrollments.course_id', course_id, count(*) FROM enrollments
+WHERE course_id IS NULL OR course_id <> 'cs115-f26' GROUP BY ALL
+UNION ALL SELECT 'assessments.category', category, count(*) FROM assessments
+WHERE category IS NULL OR category NOT IN ('quiz', 'assignment', 'midterm') GROUP BY ALL
+UNION ALL SELECT 'questions.kind', kind, count(*) FROM questions
+WHERE kind IS NULL OR kind NOT IN ('multiple_choice', 'written') GROUP BY ALL
+UNION ALL SELECT 'questions.answer_key', answer_key, count(*) FROM questions
+WHERE answer_key IS NOT NULL AND answer_key NOT IN ('A', 'B', 'C', 'D') GROUP BY ALL
+UNION ALL SELECT 'questions.topic', topic, count(*) FROM questions
+WHERE topic IS NULL OR topic <> lower(trim(topic)) GROUP BY ALL
+UNION ALL SELECT 'responses.answer (multiple choice)', r.answer, count(*)
+FROM responses r JOIN questions q USING (question_id)
+WHERE q.kind = 'multiple_choice' AND (r.answer IS NULL OR r.answer NOT IN ('A', 'B', 'C', 'D')) GROUP BY ALL
+UNION ALL SELECT 'assessments.points_possible', CAST(points_possible AS VARCHAR), count(*) FROM assessments
+WHERE points_possible IS NULL OR points_possible <= 0 GROUP BY ALL
+UNION ALL SELECT 'questions.points', CAST(points AS VARCHAR), count(*) FROM questions
+WHERE points IS NULL OR points <= 0 GROUP BY ALL;
+
 
 -- ===================================================================
 -- Assessments and questions
