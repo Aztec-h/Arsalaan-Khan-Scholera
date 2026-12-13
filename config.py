@@ -64,3 +64,8 @@ USE_LATEST_RESPONSE_ONLY = True
 # Changing a key is the professor's call, so we grade as recorded.
 # To see the effect of a corrected key, set e.g. {"quiz3_q4": "C"}.
 ANSWER_KEY_OVERRIDES = {}
+
+# Issues 4 + 5: midterm_q9 (5 students) and hw3 (7 students) are not graded
+# yet. Rule 4 says leave the item out. This switch exists only to MEASURE the
+# cost of getting that wrong: True = blanks count as 0 (a naive SUM). Keep False.
+TREAT_UNGRADED_AS_ZERO = False

@@ -39,6 +39,7 @@ def connect() -> duckdb.DuckDBPyConnection:
         "quizzes_to_drop": str(config.QUIZZES_TO_DROP),
         "exclude_test_accounts": str(config.EXCLUDE_TEST_ACCOUNTS).lower(),
         "use_latest_response_only": str(config.USE_LATEST_RESPONSE_ONLY).lower(),
+        "ungraded_as_zero": str(config.TREAT_UNGRADED_AS_ZERO).lower(),
     }
     for name, value in variables.items():
         con.execute(f"SET VARIABLE {name} = {value}")

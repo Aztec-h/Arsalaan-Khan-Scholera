@@ -32,7 +32,8 @@ audit/
   run_audit.py               # runs them, prints counts + offending rows
 checks/
   recompute.py               # second implementation in plain Python (no SQL reuse)
-  test_invariants.py         # pytest
+  test_invariants.py         # pytest: agreement under every switch, invariants, hand traces
+  impact.py                  # reruns with each decision flipped → outputs/impact.md
 diff_grades.py               # compare two grades.csv files (for the live rule change)
 outputs/
   item_ledger.csv            # one row per student × item: every step's value

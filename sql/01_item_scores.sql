@@ -5,6 +5,8 @@
 -- Quizzes and the midterm: item score = sum of its question scores.
 -- If any question is still ungraded the item is not graded (rule 4 applies
 -- in 03_status), so raw_score is left empty rather than a partial sum.
+-- (Measuring switch TREAT_UNGRADED_AS_ZERO: blanks count as 0 instead, i.e.
+-- what a naive SUM does. Only used to measure the cost of getting rule 4 wrong.)
 CREATE OR REPLACE TEMP VIEW question_item_scores AS
 SELECT
     ru.student_id,
@@ -13,7 +15,8 @@ SELECT
     count(DISTINCT ru.question_id)                              AS questions_answered,
     count(*) FILTER (WHERE ru.score_used IS NULL)               AS questions_ungraded,
     CASE WHEN count(*) FILTER (WHERE ru.score_used IS NULL) = 0
-         THEN sum(ru.score_used) END                            AS raw_score,
+              OR getvariable('ungraded_as_zero')
+         THEN coalesce(sum(ru.score_used), 0) END              AS raw_score,
     string_agg(ru.question_id, ' ' ORDER BY q.number)
         FILTER (WHERE ru.score_used IS NULL)                    AS ungraded_questions,
     string_agg(DISTINCT ru.question_id, ' ')
@@ -30,7 +33,10 @@ SELECT
     student_id,
     assessment_id,
     submitted_at,
-    CASE WHEN graded_at <= getvariable('export_time') THEN score END AS raw_score
+    CASE WHEN graded_at <= getvariable('export_time') THEN score
+         WHEN getvariable('ungraded_as_zero')         THEN 0 END AS raw_score,
+    CASE WHEN graded_at <= getvariable('export_time') THEN NULL
+         ELSE assessment_id END                                  AS ungraded_questions
 FROM assignment_submissions
 WHERE submitted_at <= getvariable('export_time')
 QUALIFY row_number() OVER (PARTITION BY student_id, assessment_id
@@ -59,7 +65,7 @@ UNION ALL BY NAME
 SELECT
     a.student_id, a.assessment_id, a.submitted_at, a.raw_score,
     a.raw_score IS NOT NULL       AS is_graded,
-    CASE WHEN a.raw_score IS NULL THEN a.assessment_id END AS ungraded_questions,
+    a.ungraded_questions,
     NULL AS rekeyed_questions,
     0    AS questions_with_extra_rows,
     NULL AS regrades

@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 .DS_Store
+
+# scratch runs for comparing rule changes (diff_grades.py)
+outputs/grades_*.csv

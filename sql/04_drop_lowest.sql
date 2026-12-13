@@ -55,6 +55,8 @@ SELECT
             days_late || (CASE WHEN days_late = 1 THEN ' day' ELSE ' days' END) || ' late'
             || CASE WHEN status = 'graded' THEN ', -' || printf('%g', penalty) || ' points' ELSE '' END
         END,
+        CASE WHEN status = 'graded' AND ungraded_questions IS NOT NULL
+             THEN 'not fully graded (' || ungraded_questions || '), blanks counted as 0 (TREAT_UNGRADED_AS_ZERO)' END,
         CASE WHEN regrades IS NOT NULL THEN 'regrade used: ' || regrades END,
         CASE WHEN questions_with_extra_rows > 0 AND regrades IS NULL
              THEN questions_with_extra_rows || ' question(s) with extra response rows' END,
