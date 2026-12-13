@@ -19,6 +19,7 @@ Goal: grades we can defend, and **show** we checked them. Every number in any de
 ```
 config.py                    # all syllabus parameters
 grades.py                    # runs sql/ steps in order → outputs/
+reports.py                   # evidence tables for the student + professor pages → outputs/
 sql/
   00_base.sql                # roster, student x item grid, newest response row, as-of filters
   01_item_scores.sql         # rule 1: sum question scores per item

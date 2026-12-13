@@ -65,6 +65,30 @@ USE_LATEST_RESPONSE_ONLY = True
 # To see the effect of a corrected key, set e.g. {"quiz3_q4": "C"}.
 ANSWER_KEY_OVERRIDES = {}
 
+# --- Reporting definitions (reports.py; the pages quote its outputs) -----
+# The README: "There's no single right definition of struggling or needs
+# help. Pick one, write it down." These are those definitions.
+
+# Questions left out of topic evidence while their key is in doubt (#3).
+QUESTIONS_UNDER_REVIEW = ["quiz3_q4"]
+
+# Topic level for one student, by share of that topic's points earned.
+TOPIC_NOT_YET = 0.50    # below this: "not yet"
+TOPIC_SOLID = 0.75      # at or above this: "solid"; in between: "shaky"
+TOPIC_MIN_QUESTIONS = 2 # fewer graded questions than this: "too little evidence"
+
+# A topic the class is struggling with: the class earned under this share.
+CLASS_STRUGGLING = 0.70
+
+# Needs help (grades are 0-1):
+#   priority  - grade below NEEDS_HELP_PRIORITY, or the midterm is missing
+#   check in  - grade below NEEDS_HELP_CHECK_IN, or any assignment is missing
+NEEDS_HELP_PRIORITY = 0.60
+NEEDS_HELP_CHECK_IN = 0.70
+
+# Never report an average over fewer students than this (privacy, #6).
+MIN_GROUP_SIZE = 5
+
 # Issues 4 + 5: midterm_q9 (5 students) and hw3 (7 students) are not graded
 # yet. Rule 4 says leave the item out. This switch exists only to MEASURE the
 # cost of getting that wrong: True = blanks count as 0 (a naive SUM). Keep False.

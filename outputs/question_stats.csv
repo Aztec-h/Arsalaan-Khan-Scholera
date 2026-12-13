@@ -1,0 +1,36 @@
+question_id,assessment_id,topic,kind,points,students_graded,pct_points_earned,answer_key,most_common_answer,pct_chose_most_common,under_review
+quiz3_q4,quiz3,trees,multiple_choice,2,46,17.4,B,C,78.3,true
+midterm_q9,midterm,recursion,written,5,41,53.7,,,,false
+quiz5_q3,quiz5,recursion,multiple_choice,2,46,58.7,D,D,58.7,false
+midterm_q6,midterm,recursion,multiple_choice,5,46,60.9,B,B,60.9,false
+quiz5_q1,quiz5,recursion,multiple_choice,2,46,63.0,B,B,63.0,false
+quiz5_q2,quiz5,recursion,multiple_choice,2,46,65.2,B,B,65.2,false
+quiz5_q4,quiz5,recursion,multiple_choice,2,46,67.4,A,A,67.4,false
+quiz2_q2,quiz2,linked lists,multiple_choice,2,45,71.1,C,C,71.1,false
+quiz2_q3,quiz2,linked lists,multiple_choice,2,45,73.3,C,C,73.3,false
+quiz2_q5,quiz2,arrays,multiple_choice,2,45,73.3,A,A,73.3,false
+quiz3_q1,quiz3,stacks and queues,multiple_choice,2,46,73.9,B,B,73.9,false
+midterm_q8,midterm,trees,written,5,46,74.3,,,,false
+quiz1_q4,quiz1,arrays,multiple_choice,2,47,74.5,A,A,74.5,false
+quiz3_q2,quiz3,stacks and queues,multiple_choice,2,46,76.1,B,B,76.1,false
+quiz4_q2,quiz4,hashing,multiple_choice,2,47,76.6,B,B,76.6,false
+midterm_q1,midterm,arrays,multiple_choice,5,46,78.3,D,D,78.3,false
+midterm_q4,midterm,trees,multiple_choice,5,46,78.3,D,D,78.3,false
+quiz3_q3,quiz3,stacks and queues,multiple_choice,2,46,78.3,A,A,78.3,false
+quiz5_q5,quiz5,heaps,multiple_choice,2,46,78.3,B,B,78.3,false
+midterm_q10,midterm,stacks and queues,written,5,46,80.0,,,,false
+quiz2_q4,quiz2,linked lists,multiple_choice,2,45,80.0,D,D,80.0,false
+midterm_q3,midterm,stacks and queues,multiple_choice,5,46,80.4,B,B,80.4,false
+midterm_q5,midterm,hashing,multiple_choice,5,46,80.4,C,C,80.4,false
+midterm_q7,midterm,linked lists,written,5,46,80.9,,,,false
+quiz1_q2,quiz1,big-o,multiple_choice,2,47,80.9,B,B,80.9,false
+quiz1_q5,quiz1,big-o,multiple_choice,2,47,80.9,C,C,80.9,false
+quiz4_q5,quiz4,big-o,multiple_choice,2,47,80.9,B,B,80.9,false
+quiz2_q1,quiz2,linked lists,multiple_choice,2,45,82.2,C,C,82.2,false
+midterm_q2,midterm,linked lists,multiple_choice,5,46,82.6,C,C,82.6,false
+quiz4_q1,quiz4,hashing,multiple_choice,2,47,83.0,D,D,83.0,false
+quiz4_q4,quiz4,hashing,multiple_choice,2,47,83.0,B,B,83.0,false
+quiz3_q5,quiz3,trees,multiple_choice,2,46,84.8,B,B,84.8,false
+quiz4_q3,quiz4,hashing,multiple_choice,2,47,85.1,B,B,85.1,false
+quiz1_q3,quiz1,arrays,multiple_choice,2,47,87.2,A,A,87.2,false
+quiz1_q1,quiz1,big-o,multiple_choice,2,47,89.4,C,C,89.4,false

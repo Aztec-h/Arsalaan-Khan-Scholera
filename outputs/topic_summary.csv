@@ -1,0 +1,9 @@
+topic,questions,appears_in,pct_points_earned,pct_incl_under_review,struggling
+recursion,6,midterm quiz5,60.3,60.3,true
+trees,3,midterm quiz3,77.7,69.1,false
+heaps,1,quiz5,78.3,78.3,false
+arrays,4,midterm quiz1 quiz2,78.3,78.3,false
+stacks and queues,5,midterm quiz3,78.7,78.7,false
+linked lists,6,midterm quiz2,79.5,79.5,false
+hashing,5,midterm quiz4,81.4,81.4,false
+big-o,4,quiz1 quiz4,83.0,83.0,false

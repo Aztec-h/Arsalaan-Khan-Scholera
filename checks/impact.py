@@ -87,7 +87,7 @@ def main() -> None:
         for s in new:
             rank = top(alt, len(alt)).index(s) + 1
             d.append(f"- {s} would get {alt[s][1]:.2f} (rank {rank} of {len(alt)}, section {alt[s][0]})")
-        for s, delta in sorted(deltas.items(), key=lambda kv: (-abs(kv[1]), kv[0]))[:12]:
+        for s, delta in sorted(deltas.items(), key=lambda kv: (-round(abs(kv[1]), 6), kv[0]))[:12]:
             d.append(f"- {s}: {base[s][1]:.2f} -> {alt[s][1]:.2f} ({delta:+.2f})")
         if len(deltas) > 12:
             d.append(f"- ... and {len(deltas) - 12} more")

@@ -3,6 +3,7 @@
 Usage:
     python audit/run_audit.py            # summary + offending rows to stdout
     python audit/run_audit.py --md       # also write outputs/audit_results.md
+    python audit/run_audit.py I05 R01    # only these checks (e.g. to show rows on screen)
 
 Each check returns the rows that need attention; 0 rows = pass.
 """
@@ -49,6 +50,17 @@ def run():
     return results
 
 
+def fmt(v):
+    """Readable cell text: no Python reprs for lists or timestamps."""
+    if v is None:
+        return ""
+    if isinstance(v, (list, tuple)):
+        return "[" + ", ".join(fmt(x) for x in v) + "]"
+    if hasattr(v, "isoformat"):
+        return v.isoformat(sep=" ") if hasattr(v, "hour") else v.isoformat()
+    return str(v)
+
+
 def status(level, rows):
     if not rows:
         return "pass"
@@ -66,7 +78,7 @@ def print_results(results):
         print(f"\n=== {check_id} ({level}): {desc} - {len(rows)} row(s)")
         print(" | ".join(cols))
         for row in rows[:MAX_ROWS_SHOWN]:
-            print(" | ".join("" if v is None else str(v) for v in row))
+            print(" | ".join(fmt(v) for v in row))
         if len(rows) > MAX_ROWS_SHOWN:
             print(f"... {len(rows) - MAX_ROWS_SHOWN} more")
 
@@ -84,7 +96,7 @@ def write_markdown(results, path):
         out += ["", f"## {check_id}: {desc}", "", f"{len(rows)} row(s).", "",
                 "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
         for row in rows:
-            out.append("| " + " | ".join("" if v is None else str(v) for v in row) + " |")
+            out.append("| " + " | ".join(fmt(v) for v in row) + " |")
     path.parent.mkdir(exist_ok=True)
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"\nWrote {path.relative_to(config.ROOT)}")
@@ -92,6 +104,9 @@ def write_markdown(results, path):
 
 if __name__ == "__main__":
     results = run()
+    only = {a.upper() for a in sys.argv[1:] if not a.startswith("--")}
+    if only:
+        results = [r for r in results if r[0] in only]
     print_results(results)
     if "--md" in sys.argv:
         write_markdown(results, config.OUTPUT_DIR / "audit_results.md")

@@ -1,0 +1,5 @@
+section,students,mean_grade,median_grade,reported,provisional_students
+A,24,75.87,76.48,true,7
+B,20,76.15,75.55,true,5
+C,3,,,false,0
+all,47,76.03,75.93,true,12
