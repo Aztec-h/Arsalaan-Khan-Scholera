@@ -41,6 +41,26 @@ DROP_LOWEST_QUIZ = True
 MIN_QUIZZES_FOR_DROP = 2  # only drop if the student has at least this many counting quizzes
 QUIZZES_TO_DROP = 1
 
-# --- Data-issue decisions -------------------------------------------------
-# Filled in after the data audit (Phase 1/2). Each decision becomes a toggle
-# here so its impact on grades can be measured by flipping it.
+# Assumption (not in syllabus): when two quizzes tie for lowest %, drop the
+# one due first. The grade is the same either way (all quizzes are worth the
+# same points), only which quiz is labelled "dropped" changes.
+
+# --- Data-issue decisions (see DATA_ISSUES.md) ----------------------------
+# Each decision is a toggle so its effect on grades can be measured by
+# flipping it and rerunning.
+
+# Issue 1: s9001 "Test Student" and s9002 "Sandbox TA" are staff/test
+# accounts enrolled as active students. True = no grade for them.
+EXCLUDE_TEST_ACCOUNTS = True
+TEST_ACCOUNT_IDS = ["s9001", "s9002"]
+
+# Issue 2: six regrades were stored as a second response row instead of
+# updating the first. True = keep only the newest row per student+question
+# (rule 1: "use the most recent score"). False = add up every row, which is
+# what a naive SUM does and over-counts those six students.
+USE_LATEST_RESPONSE_ONLY = True
+
+# Issue 3: quiz3_q4's key (B) looks wrong; 78% of students chose C.
+# Changing a key is the professor's call, so we grade as recorded.
+# To see the effect of a corrected key, set e.g. {"quiz3_q4": "C"}.
+ANSWER_KEY_OVERRIDES = {}

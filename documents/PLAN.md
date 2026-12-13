@@ -20,14 +20,13 @@ Goal: grades we can defend, and **show** we checked them. Every number in any de
 config.py                    # all syllabus parameters
 grades.py                    # runs sql/ steps in order → outputs/
 sql/
-  00_base.sql                # active students, items, as-of filters
-  01_item_scores.sql         # rule 1: sum questions, apply latest regrade
+  00_base.sql                # roster, student x item grid, newest response row, as-of filters
+  01_item_scores.sql         # rule 1: sum question scores per item
   02_late_penalty.sql        # rule 2
-  03_missing.sql             # rule 3
-  04_ungraded.sql            # rule 4
-  05_drop_lowest.sql         # rule 5
-  06_category.sql            # rule 6
-  07_final.sql               # rule 7
+  03_status.sql              # rules 3 + 4: graded / missing / ungraded / not_due
+  04_drop_lowest.sql         # rule 5, then the item ledger
+  05_category.sql            # rule 6
+  06_final.sql               # rule 7
 audit/
   audit.sql                  # one query per data check, each labelled
   run_audit.py               # runs them, prints counts + offending rows
