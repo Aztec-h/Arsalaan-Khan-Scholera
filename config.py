@@ -37,7 +37,7 @@ LATE_PENALTY_CAP = 0.50
 FLOOR_SCORE_AT_ZERO = True
 
 # --- Rule 5: drop the lowest quiz -----------------------------------------
-DROP_LOWEST_QUIZ = True
+DROP_LOWEST_QUIZ = False
 MIN_QUIZZES_FOR_DROP = 2  # only drop if the student has at least this many counting quizzes
 QUIZZES_TO_DROP = 1
 
