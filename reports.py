@@ -82,7 +82,7 @@ SELECT topic,
            / sum(points) FILTER (WHERE NOT under_review) < getvariable('class_struggling') AS struggling
 FROM answer_evidence
 GROUP BY topic
-ORDER BY pct_points_earned
+ORDER BY pct_points_earned, topic
 """
 
 STUDENT_TOPICS = """
@@ -126,7 +126,7 @@ SELECT student_id, section, round(grade * 100, 2) AS grade,
 FROM grades
 WHERE grade < getvariable('help_check_in')
    OR regexp_matches(coalesce(items_missing, ''), 'hw[0-9]|midterm')
-ORDER BY tier DESC, grade
+ORDER BY tier DESC, grade, student_id
 """
 
 SECTION_SUMMARY = """

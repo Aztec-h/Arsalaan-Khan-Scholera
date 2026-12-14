@@ -1,5 +1,7 @@
 # Report: making the CS 115 gradebook explain itself
 
+**Demo video (4:57):** https://youtu.be/5iexAVBis2U
+
 Grades are as of the export, **2026-11-20 12:00 UTC**: 47 students (active enrollments, minus 2 test accounts and 3 dropped students). Class average **76.03**. 12 grades are provisional because some work isn't graded yet.
 
 ## How to run
